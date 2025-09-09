@@ -38,6 +38,7 @@ class MotorCommander(Node):
 
         # STM으로 시리얼 전송
         self.ser.write(cmd.encode())
+        
 
         # 수신 확인 (루프백)
         time.sleep(0.1)  # 잠깐 기다림

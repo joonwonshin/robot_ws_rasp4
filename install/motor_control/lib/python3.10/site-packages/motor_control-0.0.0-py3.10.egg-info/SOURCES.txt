@@ -17,6 +17,7 @@ motor_control/motor_final.py
 motor_control/stm_com.py
 motor_control/stm_com_long.py
 motor_control/stm_com_teleop.py
+motor_control/stm_imu.py
 motor_control/uart.py
 resource/motor_control
 test/test_copyright.py

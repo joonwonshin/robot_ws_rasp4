@@ -7,5 +7,6 @@ motor_final = motor_control.motor_final:main
 stm_com = motor_control.stm_com:main
 stm_com_long = motor_control.stm_com_long:main
 stm_com_teleop = motor_control.stm_com_teleop:main
+stm_imu = motor_control.stm_imu:main
 uart = motor_control.uart:main
 

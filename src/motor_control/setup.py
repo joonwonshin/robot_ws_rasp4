@@ -29,6 +29,7 @@ setup(
             'motor_final=motor_control.motor_final:main',
             'stm_com_teleop=motor_control.stm_com_teleop:main',
             'motor_control=motor_control.motor_control:main',
+            'stm_imu=motor_control.stm_imu:main',
         ],
     },
 )

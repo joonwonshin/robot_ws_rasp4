@@ -18,7 +18,8 @@ class MotorCommander(Node):
             parity=serial.PARITY_NONE,       #패리티 비트 설정방식
             stopbits=serial.STOPBITS_ONE,     # 스톱비트 지정
             bytesize=serial.EIGHTBITS,        # 데이터 비트수 지정
-            timeout=1                        # 타임아웃 설정
+            timeout=1,                        # 타임아웃 설정
+            rtscts=False
         )
 
         # 타이머 설정: 2초마다 테스트 명령 전송
@@ -31,13 +32,15 @@ class MotorCommander(Node):
         self.index = (self.index + 1) % len(self.cmd_list)
 
         # ROS2 퍼블리시
-        msg = String()
-        msg.data = cmd
-        self.publisher.publish(msg)
-        self.get_logger().info(f'Published and Sent: {cmd}')
+        #msg = String()
+        #msg.data = cmd
+        #self.publisher.publish(msg)
+        #self.get_logger().info(f'Published : {cmd}')
 
         # STM으로 시리얼 전송
+        self.get_logger().info(f'Sending to STM: {cmd}')
         self.ser.write(cmd.encode())
+        self.get_logger().info(f'Sent to STM: {cmd}')
 
         # 수신 확인 (루프백)
         time.sleep(0.1)  # 잠깐 기다림
